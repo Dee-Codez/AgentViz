@@ -1,0 +1,91 @@
+{
+  "name": "support-triage: refund request",
+  "engine": "langgraph",
+  "project": "support-bot",
+  "spans": [
+    {
+      "id": "root01",
+      "name": "support-triage-run",
+      "kind": "run",
+      "start_time": "2026-08-12T10:00:00.000Z",
+      "end_time": "2026-08-12T10:00:08.400Z",
+      "status": "ok",
+      "tags": { "service.name": "support-bot" }
+    },
+    {
+      "id": "sp1",
+      "parent_span_id": "root01",
+      "name": "TriageAgent",
+      "kind": "agent",
+      "agent_name": "TriageAgent",
+      "model": "gpt-4o",
+      "start_time": "2026-08-12T10:00:00.100Z",
+      "end_time": "2026-08-12T10:00:04.900Z",
+      "status": "ok",
+      "prompt_tokens": 410,
+      "completion_tokens": 92,
+      "input": { "message": "I never received my order and want a refund" }
+    },
+    {
+      "id": "sp1-llm",
+      "parent_span_id": "sp1",
+      "name": "ChatOpenAI",
+      "kind": "llm",
+      "model": "gpt-4o",
+      "start_time": "2026-08-12T10:00:00.200Z",
+      "end_time": "2026-08-12T10:00:02.900Z",
+      "status": "ok",
+      "prompt_tokens": 410,
+      "completion_tokens": 92,
+      "output": { "classification": "refund", "confidence": 0.97 }
+    },
+    {
+      "id": "sp1-tool",
+      "parent_span_id": "sp1",
+      "name": "lookup_order",
+      "kind": "tool",
+      "start_time": "2026-08-12T10:00:03.000Z",
+      "end_time": "2026-08-12T10:00:03.850Z",
+      "status": "ok",
+      "input": { "order_id": "ORD-1042" },
+      "output": { "status": "shipped", "carrier": "DHL" }
+    },
+    {
+      "id": "sp2",
+      "parent_span_id": "root01",
+      "name": "RefundAgent",
+      "kind": "agent",
+      "agent_name": "RefundAgent",
+      "model": "claude-3-5-sonnet",
+      "start_time": "2026-08-12T10:00:05.000Z",
+      "end_time": "2026-08-12T10:00:08.300Z",
+      "status": "ok",
+      "prompt_tokens": 260,
+      "completion_tokens": 55,
+      "input": { "handoff": "refund requested", "order_id": "ORD-1042" }
+    },
+    {
+      "id": "sp2-llm",
+      "parent_span_id": "sp2",
+      "name": "Anthropic",
+      "kind": "llm",
+      "model": "claude-3-5-sonnet",
+      "start_time": "2026-08-12T10:00:05.100Z",
+      "end_time": "2026-08-12T10:00:06.600Z",
+      "status": "ok",
+      "prompt_tokens": 260,
+      "completion_tokens": 55
+    },
+    {
+      "id": "sp2-tool",
+      "parent_span_id": "sp2",
+      "name": "issue_refund",
+      "kind": "tool",
+      "start_time": "2026-08-12T10:00:06.700Z",
+      "end_time": "2026-08-12T10:00:08.200Z",
+      "status": "ok",
+      "input": { "order_id": "ORD-1042", "amount": 39.99 },
+      "output": { "refund_id": "RF-8811", "status": "processed" }
+    }
+  ]
+}

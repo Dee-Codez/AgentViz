@@ -1,0 +1,62 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          { "key": "service.name", "value": { "stringValue": "support-bot" } }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": { "name": "langgraph" },
+          "spans": [
+            {
+              "traceId": "0123456789abcdef0123456789abcdef",
+              "spanId": "aaaaaaaaaaaaaaaa",
+              "parentSpanId": "",
+              "name": "research-agent",
+              "kind": 1,
+              "startTimeUnixNano": "1723456800000000000",
+              "endTimeUnixNano": "1723456803500000000",
+              "status": { "code": 1 },
+              "attributes": [
+                { "key": "agent.name", "value": { "stringValue": "ResearchAgent" } },
+                { "key": "agent.model", "value": { "stringValue": "gpt-4o" } }
+              ]
+            },
+            {
+              "traceId": "0123456789abcdef0123456789abcdef",
+              "spanId": "bbbbbbbbbbbbbbbb",
+              "parentSpanId": "aaaaaaaaaaaaaaaa",
+              "name": "chat openai",
+              "kind": 3,
+              "startTimeUnixNano": "1723456800100000000",
+              "endTimeUnixNano": "1723456802100000000",
+              "status": { "code": 1 },
+              "attributes": [
+                { "key": "gen_ai.system", "value": { "stringValue": "openai" } },
+                { "key": "gen_ai.request.model", "value": { "stringValue": "gpt-4o" } },
+                { "key": "gen_ai.usage.input_tokens", "value": { "intValue": "812" } },
+                { "key": "gen_ai.usage.output_tokens", "value": { "intValue": "144" } }
+              ]
+            },
+            {
+              "traceId": "0123456789abcdef0123456789abcdef",
+              "spanId": "cccccccccccccccc",
+              "parentSpanId": "aaaaaaaaaaaaaaaa",
+              "name": "web_search",
+              "kind": 3,
+              "startTimeUnixNano": "1723456802200000000",
+              "endTimeUnixNano": "1723456803400000000",
+              "status": { "code": 1 },
+              "attributes": [
+                { "key": "tool.name", "value": { "stringValue": "web_search" } },
+                { "key": "tool.input", "value": { "stringValue": "{\"query\":\"openai o3 latency\"}" } }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

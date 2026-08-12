@@ -1,0 +1,16 @@
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+
+# Go
+backend/server
+backend/ingest
+backend/bin/
+backend/*.exe
+
+# Next.js / Node (frontend has its own, keep these as safety net)
+node_modules/
+.next/
+out/
